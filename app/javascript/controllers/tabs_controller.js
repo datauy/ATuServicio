@@ -57,7 +57,7 @@ export default class extends Controller {
       if ( this.writting ) {
         this.writting.cancel();
       }
-      this.writting = this.timeout(1500)
+      this.writting = this.timeout(1100)
       this.writting.promise.then(() => {
         this.search()
       })

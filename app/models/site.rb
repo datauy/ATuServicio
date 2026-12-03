@@ -18,7 +18,7 @@ class Site < ApplicationRecord
     'CENTRO DE SALUD',
     'HOSPITAL'
   ]
-  scope :search , -> (str) { where(is_active: true).where("LOWER(name) like ? " , "%#{str.downcase}%").order(:name) }
+  scope :search , -> (str) { where(is_active: true).where("LOWER(unaccent(name)) like unaccent(?) " , "%#{str.downcase}%").order(:name) }
 
   def levels
     self.site_data.select(:level).distinct.order(:level).pluck(:level)
@@ -45,7 +45,7 @@ class Site < ApplicationRecord
     select(:id, :name, :description, :address, :provider_id, :stype, :state_id, :wkt, :ztype, :level, :category, "provider.short_name": :pname).
     where(is_active: true)
     if pids.present?
-      site_query = site_query.where(provider_id: pids)
+      site_query = site_query.where("provider.slug": pids)
     end
     if sids.present?
       site_query = site_query.where(id: sids)

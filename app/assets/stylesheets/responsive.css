@@ -30,6 +30,15 @@
 }
 
 @media (max-width: 900px ) {
+  .columns {
+    flex-direction: column;
+  }
+  .column-left, .column-right {
+    width: 100%;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
   .map-wraper {
     flex-direction: column-reverse;
   }

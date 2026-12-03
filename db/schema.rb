@@ -10,9 +10,10 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_11_03_150154) do
+ActiveRecord::Schema[8.0].define(version: 2026_11_30_204821) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+  enable_extension "unaccent"
 
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
@@ -98,6 +99,17 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_03_150154) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "friendly_id_slugs", force: :cascade do |t|
+    t.string "slug", null: false
+    t.integer "sluggable_id", null: false
+    t.string "sluggable_type", limit: 50
+    t.string "scope"
+    t.datetime "created_at"
+    t.index ["slug", "sluggable_type", "scope"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type_and_scope", unique: true
+    t.index ["slug", "sluggable_type"], name: "index_friendly_id_slugs_on_slug_and_sluggable_type"
+    t.index ["sluggable_type", "sluggable_id"], name: "index_friendly_id_slugs_on_sluggable_type_and_sluggable_id"
+  end
+
   create_table "geo_entities", force: :cascade do |t|
     t.string "gtype"
     t.string "name"
@@ -117,20 +129,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_03_150154) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-  end
-
-  create_table "human_resources", force: :cascade do |t|
-    t.bigint "provider_id", null: false
-    t.bigint "zone_id", null: false
-    t.bigint "speciality_id", null: false
-    t.decimal "value"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.integer "year"
-    t.string "period"
-    t.index ["provider_id"], name: "index_human_resources_on_provider_id"
-    t.index ["speciality_id"], name: "index_human_resources_on_speciality_id"
-    t.index ["zone_id"], name: "index_human_resources_on_zone_id"
   end
 
   create_table "indicator_actives", force: :cascade do |t|
@@ -267,6 +265,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_03_150154) do
     t.boolean "active"
     t.boolean "private_insurance"
     t.text "communication"
+    t.string "slug"
+    t.index ["slug"], name: "index_providers_on_slug", unique: true
   end
 
   create_table "sections", force: :cascade do |t|
@@ -375,9 +375,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_03_150154) do
   add_foreign_key "geo_entities", "sites"
   add_foreign_key "geo_entities", "zones"
   add_foreign_key "geo_entities", "zones", column: "state_id"
-  add_foreign_key "human_resources", "providers"
-  add_foreign_key "human_resources", "specialities"
-  add_foreign_key "human_resources", "zones"
   add_foreign_key "indicator_actives", "indicators"
   add_foreign_key "indicators", "sections"
   add_foreign_key "provider_appointments", "providers"

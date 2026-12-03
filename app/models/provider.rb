@@ -1,5 +1,6 @@
 class Provider < ApplicationRecord
-
+  extend FriendlyId
+  friendly_id :short_name, use: :slugged
   has_many :provider_datum
   has_many :sites
   has_many :zones, through: :sites
@@ -21,7 +22,7 @@ class Provider < ApplicationRecord
     ["provider_datum", "provider_indicators", "provider_prices", "sites", "specialities", "zones"]
   end
 
-  scope :search , -> (str) { where("LOWER(providers.name) like ? OR LOWER(providers.short_name) like ? " , "%#{str.downcase}%", "%#{str.downcase}%").where(active: true).order(:short_name) }
+  scope :search , -> (str) { where("LOWER(unaccent(providers.name)) like ? OR LOWER(providers.short_name) like unaccent(?) " , "%#{str.downcase}%", "%#{str.downcase}%").where(active: true).order(:short_name) }
   
   def asse?
     nombre_abreviado.include?('ASSE')

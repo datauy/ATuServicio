@@ -70,6 +70,7 @@ h1,h2,h3,h4,h5 {
 }
 a {
   font-family: "Work Sans", sans-serif;
+  z-index: 10;
 }
 
 h1 {
@@ -97,6 +98,11 @@ h4 {
 a {
   text-decoration: none;
   color: #434343;
+}
+p {
+  a {
+    text-decoration: underline;
+  }
 }
 .flex {
   display: flex;
@@ -236,6 +242,7 @@ label {
   font-size: 16px;
   font-weight: 600;
   min-width: fit-content;
+  width: max-content;
   align-items: center;
   font-weight: 600;
   svg {
@@ -319,6 +326,7 @@ input {
   align-items: center;
   justify-content: space-between;
   width: max-content;
+  max-width: 100%;
   background: #FFF;
   font-size: 10px;
   &::before {

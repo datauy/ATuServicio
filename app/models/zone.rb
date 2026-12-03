@@ -54,6 +54,6 @@ class Zone < ApplicationRecord
     'Punto'
   ]
 
-  scope :search , -> (str, ztype) { where(ztype: ztype).where("LOWER(name) like ? " , "%#{str.downcase}%").order(:name) }
+  scope :search , -> (str, ztype) { where(ztype: ztype).where("LOWER(unaccent(name)) like unaccent(?) " , "%#{str.downcase}%").order(:name) }
 
 end

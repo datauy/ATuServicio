@@ -10,6 +10,6 @@ class GeoEntity < ApplicationRecord
     ["zone", "site"]
   end
 
-  scope :search , -> (str) { where(is_active: true).where("LOWER(name) like ? " , "%#{str.downcase}%").order(:name) }
+  scope :search , -> (str) { where(is_active: true).where("LOWER(unaccent(name)) like unaccent(?) " , "%#{str.downcase}%").order(:name) }
   
 end

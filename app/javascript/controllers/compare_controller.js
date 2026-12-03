@@ -41,11 +41,11 @@ export default class extends Controller {
   }
   //
   searchWrite(e) {
-    if ( ( e.target.name == 'provider' && this.lastSearch != e.target.value ) || (e.target.name == 'state' && this.lastFilter != e.target.value) ) {
+    if ( ( e.target.name == 'provider' && this.lastSearch != e.target.value ) || (e.target.name != 'provider' && this.lastFilter != e.target.value) ) {
       if ( this.writting ) {
         this.writting.cancel();
       }
-      this.writting = this.timeout(1500)
+      this.writting = this.timeout(1100)
       this.writting.promise.then(() => {
         if ( e.target.name == 'provider' ) {
           this.lastSearch = e.target.value
@@ -166,7 +166,12 @@ export default class extends Controller {
   submitWithProvider(e) {
     e.preventDefault()
     if ( this.providers.length < 3 ) {
-      this.providers.push(e.target.value)
+      if ( e.target.nodeName != 'BUTTON') {
+        this.providers.push(e.target.parentNode.value)
+      }
+      else {
+        this.providers.push(e.target.value)
+      }
       this.submit()
     }
     else {

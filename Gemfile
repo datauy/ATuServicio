@@ -49,6 +49,7 @@ gem 'pagy'
 #gem "tailwindcss-rails", "~> 4.2"
 gem "cssbundling-rails", "~> 1.4"
 gem "sitemap_generator"
+gem 'friendly_id', '~> 5.5.0'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem

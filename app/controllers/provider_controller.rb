@@ -32,7 +32,8 @@ class ProviderController < ApplicationController
       provs.push(params[:"id#{id}"]) if params[:"id#{id}"].present?
     end
     @pids = provs
-    @providers = Provider.where(id: provs).order(:short_name)
+    @providers = Provider.where(slug: provs).order(:short_name)
+    logger.debug "\n\n PRoviders: #{@providers.inspect}"
     @prices_max = ProviderPrice.includes(:price).group('price.ptype').maximum(:value)
     country_zone = Zone.find_by(ztype: 'País')
     @sites = Site.new.get_map_sites(provs)
@@ -121,7 +122,7 @@ class ProviderController < ApplicationController
     @providers = @providers.offset(offset).limit(limit)
     if params[:type].nil? || params[:type] != 'summary'
       @type = 'list'
-      @providers = @providers.pluck(:id, :short_name).to_h
+      @providers = @providers.pluck(:slug, :short_name).to_h
     else
       @sections = Section.where(is_home_card: true, is_active: true).order(:weight)
     end
@@ -133,7 +134,7 @@ class ProviderController < ApplicationController
 
   def get_summary
     @errors = []
-    @provider = Provider.find(params[:id])
+    @provider = Provider.find_by(slug: params[:id])
     respond_to do |format|
       format.turbo_stream
     end
