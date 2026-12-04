@@ -278,4 +278,5 @@ es:
         email: "Correo"
         state: "Departamento"
         is_active: "Activo"
+        category: "Tipo de establecimiento"
       

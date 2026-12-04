@@ -121,7 +121,7 @@
         <div id="info-<%= s['id'] %>" class="backdrop" onclick="this.style.display='none'">
           <div class="info-box">
             <button class="close" onclick="this.closest('.backdrop').style.display='none'">X</button>
-            <div class="info-content"><%= s['info'].present? ? s['info'].html_safe : '' %></div>
+            <div class="info-content"><%= s['info'].present? ? s['info'].gsub('[periodo]', "#{s['period']}/#{s['year']}").html_safe : '' %></div>
           </div>
         </div>
       <% end %>

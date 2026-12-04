@@ -1,6 +1,4 @@
 class Provider < ApplicationRecord
-  extend FriendlyId
-  friendly_id :short_name, use: :slugged
   has_many :provider_datum
   has_many :sites
   has_many :zones, through: :sites

@@ -1,6 +1,6 @@
 ActiveAdmin.register Site do
   # Specify parameters which should be permitted for assignment
-  permit_params :zone_id, :name, :description, :address, :provider_id, :stype, :address_comp, :highway, :highway_km, :phone, :web, :email, :state_id, :is_active, datum_id:[], site_data_attributes: [:id, :datum_id, :year, :period, :level, :value, :text, :_destroy]
+  permit_params :zone_id, :name, :description, :address, :provider_id, :stype, :address_comp, :highway, :highway_km, :phone, :web, :email, :state_id, :is_active, :category, datum_id:[], site_data_attributes: [:id, :datum_id, :year, :period, :level, :value, :text, :_destroy]
 
   # or consider:
   #
@@ -18,6 +18,7 @@ ActiveAdmin.register Site do
   filter :zone, as: :searchable_select
   filter :name
   filter :description
+  filter :category
   filter :address
   filter :provider, as: :searchable_select
   filter :created_at
@@ -38,6 +39,7 @@ ActiveAdmin.register Site do
     id_column
     column :zone
     column :name
+    column :category
     column :description do |r| 
       r.description.html_safe if r.description.present?
     end
@@ -63,6 +65,7 @@ ActiveAdmin.register Site do
       row :id
       row :zone
       row :name
+      row :category
       row :description do |r| 
         r.description.html_safe if r.description.present?
       end
@@ -88,6 +91,7 @@ ActiveAdmin.register Site do
     f.inputs do
       f.input :zone, as: :searchable_select
       f.input :name
+      f.input :category
       f.input :description, as: :action_text
       f.input :state
       f.input :address

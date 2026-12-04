@@ -25,7 +25,7 @@ class Site < ApplicationRecord
   end
 
   def self.ransackable_attributes(auth_object = nil)
-    ["address", "address_comp", "created_at", "description", "email", "highway", "highway_km", "id", "id_value", "is_active", "name", "phone", "provider_id", "state_id", "stype", "updated_at", "web", "zone_id"]
+    ["address", "address_comp", "created_at", "description", "email", "highway", "highway_km", "id", "id_value", "is_active", "name", "phone", "provider_id", "state_id", "stype", "updated_at", "web", "zone_id", "category"]
   end
 
   def self.ransackable_associations(auth_object = nil)

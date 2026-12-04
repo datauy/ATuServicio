@@ -18,7 +18,7 @@
     </div>
     <% @providers.each do |p|%>
     <div class="provider-header">
-      <%= button_tag "#{svg('trash.svg')}".html_safe, value: p.id, class: 'close', data: { action: "compare#removeFromCompare" } %>
+      <%= button_tag "#{svg('trash.svg')}".html_safe, value: p.slug, class: 'close', data: { action: "compare#removeFromCompare" } %>
       <% if p.logo.attached? %>
         <%= image_tag p.logo %>
       <% else %>
