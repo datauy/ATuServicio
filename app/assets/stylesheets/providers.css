@@ -208,6 +208,9 @@
           display: flex;
           gap: 8px;
           align-items: center;
+          img {
+            width: 20px;
+          }
         }
         .label {
           font-weight: 600;

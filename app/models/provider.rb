@@ -20,7 +20,7 @@ class Provider < ApplicationRecord
     ["provider_datum", "provider_indicators", "provider_prices", "sites", "specialities", "zones"]
   end
 
-  scope :search , -> (str) { where("LOWER(unaccent(providers.name)) like ? OR LOWER(providers.short_name) like unaccent(?) " , "%#{str.downcase}%", "%#{str.downcase}%").where(active: true).order(:short_name) }
+  scope :search , -> (str) { where("LOWER(unaccent(providers.name)) like unaccent(?) OR LOWER(unaccent(providers.short_name)) like unaccent(?) " , "%#{str.downcase}%", "%#{str.downcase}%").where(active: true).order(:short_name) }
   
   def asse?
     nombre_abreviado.include?('ASSE')

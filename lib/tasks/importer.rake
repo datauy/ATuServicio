@@ -2,7 +2,8 @@ require 'csv'
 
 namespace :importer do
   @year = '2026'
-  @period = '2'
+  @period = '1-12'
+  @path = '2'
   @strict = true
 
   #TODO: set as default function before task
@@ -12,6 +13,11 @@ namespace :importer do
     end
     if args[:period].present?
       @period = args[:period]
+    end
+    if args[:path].present?
+      @path = args[:path]
+    else
+      @path = args[:period]
     end
     puts "AÑO - PERIODO: #{@year} - #{@period}"
   end
@@ -199,7 +205,7 @@ namespace :importer do
     specialists()
   end
   #
-  task :prices, [:year, :period] => [:environment] do |_, args|
+  task :prices, [:year, :period,:path] => [:environment] do |_, args|
     set_env(args)
     prices()
   end
@@ -209,7 +215,7 @@ namespace :importer do
     rrhh()
   end
   #
-  task :rrhh, [:year, :period] => [:environment] do |_, args|
+  task :rrhh, [:year, :period,:path] => [:environment] do |_, args|
     set_env(args)
     rrhh()
     rrhh_cad()
@@ -634,14 +640,15 @@ namespace :importer do
   # Import specialists
   #
   def specialists()
+    puts 'Import SPECIALISTS'
     import_file("rrhh_especialistas.csv") do |row|
       if row["specialty"].present? && row["specialty"] != ''
         speciality = Speciality.find_or_create_by( name: row["specialty"] )
         state = nil;
-        if ( row["state"] != 'total país')
+        if ( row["state"] != 'Uruguay')
           state = Zone.find_or_create_by(name: row["state"], ztype: "Departamento")
         else
-          state = Zone.find_or_create_by(name: 'Uruguay', ztype: "País")
+          state = Zone.find_by(name: 'Uruguay', ztype: "País")
         end
         if row['indicator_value'] == 's/d'
           row['indicator_value'] = nil
@@ -660,7 +667,6 @@ namespace :importer do
             period: @period
           }
           specialist = ProviderSpecialist.find_or_create_by(sp)
-          puts "Import Specialists HR #{specialist.inspect}"
           specialist.update(value: row['indicator_value'])
         end
       end
@@ -712,8 +718,8 @@ namespace :importer do
       puts "PROVIDER NOT FOUND: #{row['provider']}"
       return
     else
-      puts "Creating INDICATOR for #{provider.short_name}"
-      if ( row["state"].present? && row["state"] != 'total país')
+      #puts "Creating INDICATOR for #{provider.short_name}"
+      if ( row["state"].present? && row["state"] != 'Uruguay')
         state = Zone.find_or_create_by(name: row["state"], ztype: "Departamento")
       else
         state = Zone.find_or_create_by(name: 'Uruguay', ztype: "País")
@@ -746,7 +752,7 @@ namespace :importer do
   def import_file(file, &block)
     options = {headers: true}
     #options.merge!(custom_options) if custom_options
-    f = File.join(Rails.root, "db/data/", @period ? "#{@year}-#{@period}" : @year, file)
+    f = File.join(Rails.root, "db/data/", @path ? "#{@year}-#{@path}" : @year, file)
     puts "IMPORTING #{options.inspect}"
     CSV.foreach(f, headers: true, col_sep: ';') do |row|
       yield row

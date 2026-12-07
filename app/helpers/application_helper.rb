@@ -1,7 +1,7 @@
 module ApplicationHelper
   def format_value(num, dtype, max_value = 0)
     if num == nil || num == -1
-      "<span class='no-data'>Sin dato</span>".html_safe
+      "<span class='no-data'>No hay datos</span><img src='/images/sad.svg' alt='No hay datos'></img>".html_safe
     else
       case dtype
       when 'array'
@@ -24,7 +24,7 @@ module ApplicationHelper
         end
       when 'price'
         if num == 0
-          '<span class="free">Gratis</span>'.html_safe
+          '<span class="free">Gratis</span><img src="/images/smile.svg" alt="Gratis"></img>'.html_safe
         else
           if max_value.present? && max_value > 0
             "<div class='bar price'><img src='/images/circle-dollar-negativo.svg'/><div class='percent-bar' style='width: #{num.to_i*100/max_value}%'></div></div><span class='price'>$ #{number_with_delimiter(num.round(2), {delimiter: '.', separator: ','})}</span>".html_safe

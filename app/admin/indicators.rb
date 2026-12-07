@@ -1,6 +1,6 @@
 ActiveAdmin.register Indicator do
   # Specify parameters which should be permitted for assignment
-  permit_params :key, :description, :section, :abbr, :is_active, :section_id, :title, :weight, :max_value
+  permit_params :key, :description, :section, :abbr, :is_active, :section_id, :title, :weight, :max_value, :itype
 
   # or consider:
   #
@@ -14,6 +14,7 @@ ActiveAdmin.register Indicator do
   actions :all, except: []
 
   # Add or remove filters to toggle their visibility
+  filter :title
   filter :id
   filter :key
   filter :description
@@ -22,7 +23,6 @@ ActiveAdmin.register Indicator do
   filter :abbr
   filter :is_active
   filter :section, as: :searchable_select
-  filter :title
   filter :weight
   filter :max_value
 
@@ -30,6 +30,7 @@ ActiveAdmin.register Indicator do
   index do
     selectable_column
     id_column
+    column :title
     column :key
     column :description do |r| 
       r.description.html_safe if r.description.present?
@@ -39,7 +40,6 @@ ActiveAdmin.register Indicator do
     column :abbr
     column :is_active
     column :section
-    column :title
     column :weight
     column :max_value
     actions
@@ -49,6 +49,8 @@ ActiveAdmin.register Indicator do
   show do
     attributes_table_for(resource) do
       row :id
+      row :itype
+      row :title
       row :key
       row :description do |r| 
         r.description.html_safe if r.description.present?
@@ -58,7 +60,6 @@ ActiveAdmin.register Indicator do
       row :abbr
       row :is_active
       row :section
-      row :title
       row :weight
       row :max_value
     end
@@ -68,12 +69,13 @@ ActiveAdmin.register Indicator do
   form do |f|
     f.semantic_errors(*f.object.errors.attribute_names)
     f.inputs do
+      f.input :itype
+      f.input :title
       f.input :key
       f.input :description, as: :action_text
       f.input :abbr
       f.input :is_active
       f.input :section, as: :searchable_select
-      f.input :title
       f.input :weight
       f.input :max_value
     end
