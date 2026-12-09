@@ -85,7 +85,7 @@ class ProviderController < ApplicationController
     rrhhSection = Section.find_by(name: 'rrhh')
     specData = {data:[], name: 'specialists'}.stringify_keys
     rrhhData = {data:[], name: 'rrhh', 'id': rrhhSection.id}.stringify_keys 
-    Provider.where(id: @providers).order(:short_name).each do |p|
+    Provider.where(slug: @providers).order(:short_name).each do |p|
       rrhhData['data'].push(p.provider_indicators.
       includes(:indicator).
       where('indicator.section_id': rrhhSection.id, year: rrhhSection.year, period: rrhhSection.period, zone_id: zone_id).
