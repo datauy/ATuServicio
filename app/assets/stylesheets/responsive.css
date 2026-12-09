@@ -80,6 +80,11 @@
                 grid-column: span 3;
               }
             }
+            .site-data {
+              .row {
+                grid-template-columns: repeat(5, 0.3fr);
+              }
+            }
           }
         }
       }

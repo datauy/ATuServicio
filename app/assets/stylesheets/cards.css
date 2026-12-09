@@ -54,9 +54,11 @@
           .result {
             width: 100%;
             display: flex;
-            justify-content: space-between;
             gap: 8px;
             align-items: center;
+            img {
+              max-height: 20px;
+            }
             span {
               min-width: fit-content;
               &.price {
@@ -66,6 +68,7 @@
                 font-size: 12px;
                 font-weight: 500;
                 border-radius: 24px;
+                margin-left: auto;
               }
             }
             .bar {
